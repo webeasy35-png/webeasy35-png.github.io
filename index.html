@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Захар — Performance-маркетинг</title>
+<meta name="description" content="Захар — performance-маркетолог. Верю только цифрам: CR, CPA, CPL, CAC, ROI, ДРР. Строю системы привлечения клиентов с нуля.">
+<meta name="theme-color" content="#10B981">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: '#1F2937',
+          dim: '#6B7280',
+          accent: '#10B981',
+          accentdark: '#059669',
+          canvas: '#F8F9FA',
+        },
+        fontFamily: {
+          sans: ['Manrope', 'sans-serif'],
+        },
+      },
+    },
+  }
+</script>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-white text-ink font-sans antialiased">
+
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <symbol id="fish-icon" viewBox="0 0 100 40">
+      <path d="M10,20 C10,8 35,4 55,10 C65,13 65,27 55,30 C35,36 10,32 10,20 Z M55,10 L78,2 L68,20 L78,38 L55,30 Z"></path>
+    </symbol>
+  </svg>
+
+  <nav id="mainNav" class="fixed top-0 inset-x-0 z-50 transition-all duration-500">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
+      <a href="#hero" class="text-lg font-extrabold tracking-tight">Захар<span class="text-accent">.</span></a>
+      <div class="hidden md:flex items-center gap-9 text-sm font-semibold text-dim">
+        <a href="#about" class="nav-link">Обо мне</a>
+        <a href="#skills" class="nav-link">Навыки</a>
+        <a href="#facts" class="nav-link">Факты</a>
+        <a href="#projects" class="nav-link">Кейсы</a>
+      </div>
+      <a href="#contact" class="btn-accent-sm">Написать</a>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <header id="hero" class="hero-section relative overflow-hidden">
+    <div class="blob blob-a" aria-hidden="true"></div>
+    <div class="blob blob-b" aria-hidden="true"></div>
+
+    <div class="max-w-7xl mx-auto px-6 md:px-10 pt-36 pb-20 md:pt-44 md:pb-28 grid md:grid-cols-2 gap-16 items-center relative z-10">
+      <div>
+        <p class="eyebrow" data-reveal>Performance-маркетинг</p>
+        <h1 class="hero-title" data-reveal>Захар Галузо</h1>
+        <p id="heroQuote" class="hero-quote mt-8">20% усилий → 80% результата. Верю только цифрам: CR, CPA, CPL, CAC, ROI, ДРР — а не охватам, CTR и красивому дизайну.</p>
+
+        <div class="mt-10 flex flex-wrap items-center gap-4" data-reveal>
+          <a href="#contact" class="btn-accent">Обсудить проект</a>
+          <a href="#about" class="btn-ghost">Причём тут рыбалка? ↓</a>
+        </div>
+      </div>
+
+      <div class="relative">
+        <div class="hero-frame liquid-glass">
+          <img src="images/header.png" alt="Захар на набережной" class="hero-img" loading="eager">
+        </div>
+        <div class="stat-chip chip-1 liquid-glass">CR ↑</div>
+        <div class="stat-chip chip-2 liquid-glass">ROI</div>
+        <div class="stat-chip chip-3 liquid-glass">CAC ↓</div>
+      </div>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true"><span></span></div>
+  </header>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="section">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 relative z-10">
+      <div class="section-head">
+        <span class="section-tag">01 — Обо мне</span>
+        <h2 class="section-title">Кто я и как работаю</h2>
+      </div>
+
+      <div class="bento-grid grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="bento-cell reveal-up">
+          <span class="cell-icon">📊</span>
+          <h3 class="cell-title">В работе</h3>
+          <p class="cell-text">В работе придерживаюсь принципа 20% усилий → 80% результата. Доверяю только показателям, которые отражают финансовые результаты — не технологичности, не красоте, не «современности». Вопрос всегда один: <strong class="text-ink">вернутся ли инвестиции?</strong></p>
+        </article>
+
+        <article class="bento-cell reveal-up">
+          <span class="cell-icon">🎣</span>
+          <h3 class="cell-title">Вне работы</h3>
+          <p class="cell-text">Невероятно увлечённый рыбак — ищу отдых там, где нет ни интернета, ни бетонных стен. Например на Полесье. Не так давно купил рыбацкий домик на берегу реки Припять, чтобы быть ещё ближе к воде и природе :)</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section id="skills" class="section bg-canvas">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 relative z-10">
+      <div class="section-head">
+        <span class="section-tag">02 — Навыки</span>
+        <h2 class="section-title">Что умею</h2>
+      </div>
+
+      <div class="bento-grid grid grid-cols-1 md:grid-cols-3 md:grid-rows-2 gap-6">
+        <div class="bento-cell image-cell md:col-span-2 md:row-span-2 reveal-up">
+          <img src="images/work.png" alt="Захар — работа над проектами" class="cell-bg-img" loading="lazy">
+          <div class="image-scrim"></div>
+          <div class="image-caption">
+            <p>Эффективный маркетолог для своих клиентов, бесполезный для себя самого 😄</p>
+          </div>
+        </div>
+
+        <div class="bento-cell reveal-up">
+          <h3 class="cell-title mb-4">Инструменты</h3>
+          <div class="skills-tags">
+            <span class="skill-tag" data-note="всему голова">Аналитика</span>
+            <span class="skill-tag">Веб-разработка</span>
+            <span class="skill-tag">SEO</span>
+            <span class="skill-tag">CPC</span>
+            <span class="skill-tag" data-note="ещё лучше">Сквозная аналитика</span>
+            <span class="skill-tag">CRM</span>
+            <span class="skill-tag">Автоматизация</span>
+          </div>
+        </div>
+
+        <div class="bento-cell quote-cell reveal-up">
+          <p class="quote-mark">“</p>
+          <p class="cell-text">Хлебом не корми — дай помочь бизнесу выстроить систему по привлечению клиентов. Просто расскажите, что у вас за бизнес и ожидания — и за работу!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FACTS ============ -->
+  <section id="facts" class="section">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 relative z-10">
+      <div class="section-head">
+        <span class="section-tag">03 — Факты</span>
+        <h2 class="section-title">Просто факты</h2>
+        <p class="section-sub">Случайные факты, которые пришли на ум, когда я делал эту страницу.</p>
+      </div>
+
+      <div class="facts-grid bento-grid grid grid-cols-1 gap-6">
+        <div class="bento-cell reveal-up">
+          <span class="cell-icon">💻</span>
+          <p class="cell-text">Начал путь в маркетинге с курсов Белхард: HTML + CSS + PHP. Делал сайты, потом понял — без трафика сайты никому не нужны. Пошёл изучать: CPC, SEO — и в какой-то момент добрался до глобального понимания, что такое маркетинг. И понеслась!</p>
+        </div>
+
+        <div class="bento-cell reveal-up">
+          <span class="cell-icon">🏆</span>
+          <p class="cell-text">Выстроил маркетинг с нуля в компании по переработке драгметаллов и отходов электроники (<strong class="text-ink">rpro.by</strong>): от разработки и запуска 2 сайтов до ТОП-3 по целевым запросам, CPC, офлайн-реклама и многое другое. Компания стала лидером своей ниши — я был один в отделе маркетинга.</p>
+        </div>
+
+        <div class="bento-cell reveal-up">
+          <span class="cell-icon">🛠️</span>
+          <p class="cell-text">Выстраиваю маркетинг с нуля в компании <strong class="text-ink">OSTA.BY</strong> — строю по сегодняшний день: запуск нового сайта, SEO, CPC, SMM, создание воронок и чат-ботов, сквозная аналитика, отчётность по ROMI, CRM и автоматизация.</p>
+        </div>
+
+        <div class="bento-cell reveal-up">
+          <span class="cell-icon">🚰</span>
+          <p class="cell-text">Запустил и развивал собственный ecommerce проект. Был в шкуре заказчика-предпринимателя, а не подрядчика. Поэтому считаю не охваты и CTR, а показатели, которые напрямую влияют на финансовый результат.</p>
+        </div>
+
+        <div class="bento-cell reveal-up">
+          <span class="cell-icon">📈</span>
+          <p class="cell-text">Умею собирать аналитику, отчёты и запускать рабочие связки «на коленке», благодаря большему опыту взаимодействия с малым бизнесом. Умею работать системно, благодаря взаимодействию с крупными компаниями и ecommerce проектами.</p>
+        </div>
+
+        <div class="bento-cell reveal-up">
+          <span class="cell-icon">😅</span>
+          <p class="cell-text">Я хороший маркетолог для своих клиентов и ужасный маркетолог для себя самого. Не собираю портфолио, отзывы, не тороплю лицом — «вместо тысячи слов, давайте сделаю результат для вас, и вы сами убедитесь».</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RANDOMIZER ============ -->
+  <section id="randomizer" class="section bg-canvas relative overflow-hidden">
+    <div class="fish-scene" aria-hidden="true">
+      <span class="fish fish-1"><svg><use href="#fish-icon"></use></svg></span>
+      <span class="fish fish-2"><svg><use href="#fish-icon"></use></svg></span>
+      <span class="fish fish-3"><svg><use href="#fish-icon"></use></svg></span>
+      <span class="fish fish-4"><svg><use href="#fish-icon"></use></svg></span>
+      <span class="fish fish-5"><svg><use href="#fish-icon"></use></svg></span>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 md:px-10 relative z-10">
+      <div class="section-head text-center">
+        <span class="section-tag">04 — Рыбалка × Маркетинг</span>
+        <h2 class="section-title">Что у них общего?</h2>
+      </div>
+
+      <div class="randomizer-box liquid-glass reveal-up">
+        <p class="fact-counter" id="factCounter">01 / 07</p>
+        <div id="randomFact" class="random-fact-text">
+          <p class="fact-headline">Поиск ЦА = поиск стоянки хищника.</p>
+          <div class="fact-row fact-fishing">
+            <span class="fact-label">Рыбалка</span>
+            <p>Изучаю реку — глубину, коряги, где стоит рыба.</p>
+          </div>
+          <div class="fact-row fact-marketing">
+            <span class="fact-label">Маркетинг</span>
+            <p>Изучаю аудиторию — где она «стоит» и что её держит.</p>
+          </div>
+        </div>
+        <button id="rollBtn" class="btn-accent">Закинуть удочку 🎣</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS / CASES ============ -->
+  <section id="projects" class="section">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 relative z-10">
+      <div class="section-head">
+        <span class="section-tag">05 — Кейсы (анти-кейсы)</span>
+        <h2 class="section-title">Анти-портфолио</h2>
+        <p class="section-sub max-w-2xl font-bold !text-ink mb-2">Почему я хороший маркетолог для своих клиентов и плохой для себя самого?</p>
+        <p class="section-sub max-w-2xl">Не собираю портфолио, кейсы и отзывы — предпочитаю тратить это время на сами проекты, а не на их упаковку. Цифры можно выдумать, графики — нарисовать. Вместо тысячи слов: любой мой клиент даст вам исчерпывающую обратную связь лично.</p>
+      </div>
+
+      <p class="text-dim font-semibold mb-6">Несколько проектов, где я работал комплексно — от запуска сайта до трафика и лидогенерации:</p>
+
+      <div class="projects-grid grid grid-cols-2 md:grid-cols-4 gap-5">
+        <a href="https://rpro.by" target="_blank" rel="noopener" class="project-card reveal-up">
+          <span>rpro.by</span><i>↗</i>
+        </a>
+        <a href="https://osta.by" target="_blank" rel="noopener" class="project-card reveal-up">
+          <span>osta.by</span><i>↗</i>
+        </a>
+        <a href="https://prizman.by" target="_blank" rel="noopener" class="project-card reveal-up">
+          <span>prizman.by</span><i>↗</i>
+        </a>
+        <a href="https://nakryshe.by" target="_blank" rel="noopener" class="project-card reveal-up">
+          <span>nakryshe.by</span><i>↗</i>
+        </a>
+      </div>
+
+      <p class="projects-footnote">Кстати, вот ссылка на первый сайт (и единственный), который я сделал с помощью Gemini — <a href="https://endurotour.netlify.app/" target="_blank" rel="noopener">endurotour.netlify.app</a></p>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER / CONTACT ============ -->
+  <footer id="contact" class="footer-section relative">
+    <img src="images/house-final.jpg" alt="Рыбацкий домик на Припяти ночью" class="footer-bg">
+    <div class="footer-scrim"></div>
+
+    <div class="max-w-7xl mx-auto px-6 md:px-10 relative z-10 text-center">
+      <p class="section-tag !text-white/70">На связи</p>
+      <h2 class="footer-title">Хочешь пообщаться, обсудить проект<br class="hidden md:block"> или поехать на рыбалку?</h2>
+      <p class="footer-sub">Я на связи по телефону или Telegram :)</p>
+
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+        <a href="https://t.me/kapitanmajor" target="_blank" rel="noopener" class="contact-btn">Telegram: @kapitanmajor</a>
+        <a href="tel:+375447757303" class="contact-btn">+375 44 775 73 03</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
