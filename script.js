@@ -6,7 +6,79 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollReveals();
   initRandomizer();
   initCursorGlow();
+  initAnimatedFavicon();
 });
+
+/* --------------------------------------------------------------------------
+   Animated favicon: redraws the "З" mark on a canvas, cycling through the
+   marketing metrics from the hero quote, and swaps the <link rel="icon">
+   href each frame. Static favicon files stay in place as the no-JS fallback.
+   -------------------------------------------------------------------------- */
+function initAnimatedFavicon() {
+  const svgLink = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
+  if (svgLink) svgLink.remove();
+
+  let favLink = document.querySelector('link[rel="icon"][type="image/png"]');
+  if (!favLink) {
+    favLink = document.createElement('link');
+    favLink.rel = 'icon';
+    favLink.type = 'image/png';
+    document.head.appendChild(favLink);
+  }
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 64;
+  canvas.height = 64;
+  const ctx = canvas.getContext('2d');
+
+  const frames = ['З', 'CPC', 'CPA', 'CPL', 'CAC', 'ROI'];
+  let i = 0;
+
+  function drawFrame(label) {
+    ctx.clearRect(0, 0, 64, 64);
+
+    const r = 14;
+    ctx.fillStyle = '#10B981';
+    ctx.beginPath();
+    ctx.moveTo(r, 0);
+    ctx.arcTo(64, 0, 64, 64, r);
+    ctx.arcTo(64, 64, 0, 64, r);
+    ctx.arcTo(0, 64, 0, 0, r);
+    ctx.arcTo(0, 0, 64, 0, r);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = label.length > 1 ? '800 20px Arial, sans-serif' : '800 40px Arial, sans-serif';
+    ctx.fillText(label, 32, 34);
+
+    favLink.href = canvas.toDataURL('image/png');
+  }
+
+  drawFrame(frames[0]);
+
+  let timer = null;
+  function start() {
+    if (timer) return;
+    timer = setInterval(() => {
+      i = (i + 1) % frames.length;
+      drawFrame(frames[i]);
+    }, 1400);
+  }
+  function stop() {
+    clearInterval(timer);
+    timer = null;
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stop();
+    else start();
+  });
+
+  start();
+}
 
 /* --------------------------------------------------------------------------
    Soft green glow that trails the cursor, with a gentle bloom when hovering
